@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:mysql://mysql:3306/newsradar?useSSL=false&serverTimezone=UTC}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-newsradar}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-newsradar}
+      SPRING_DATA_REDIS_HOST: ${SPRING_DATA_REDIS_HOST:-redis}
+      SPRING_DATA_REDIS_PORT: ${SPRING_DATA_REDIS_PORT:-6379}
+      SPRING_DATA_REDIS_DATABASE: ${SPRING_DATA_REDIS_DATABASE:-0}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      TELEGRAM_DEFAULT_CHAT_ID: ${TELEGRAM_DEFAULT_CHAT_ID:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      ALERT_ENABLED: ${ALERT_ENABLED:-true}
+      ALERT_TELEGRAM_ENABLED: ${ALERT_TELEGRAM_ENABLED:-true}
+      RSS_FILTER_WHITELIST: ${RSS_FILTER_WHITELIST:-}
+      RSS_FILTER_BLACKLIST: ${RSS_FILTER_BLACKLIST:-}
+      RSS_SOURCE_FILES: ${RSS_SOURCE_FILES:-config/rss-sources.json}
+      DEDUP_REDIS_KEY: ${DEDUP_REDIS_KEY:-newsradar:dedup:urls}
+      DEDUP_REDIS_TTL: ${DEDUP_REDIS_TTL:-}
+      SCHEDULER_RSS_DELAY_MINUTES: ${SCHEDULER_RSS_DELAY_MINUTES:-5}
+      SCHEDULER_RSS_INITIAL_DELAY_SECONDS: ${SCHEDULER_RSS_INITIAL_DELAY_SECONDS:-10}
+      SERVER_PORT: ${SERVER_PORT:-8080}
+    volumes:
+      - ./config/rss-sources.json:/app/config/rss-sources.json:ro
+
+volumes:
+  mysql_data:
+  redis_data:
